@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The defining series includes degree zero. Positivity applies to the later residue assertion.",
+      "clause": "rational-series-model",
+      "conclusion": "Equality to a series constructed by mk gives coefficientwise equality at every natural degree.",
+      "definitions": "OEIS FORMULA introduces A(x) as the ordinary generating series of a(n). Lean uses PowerSeries ℚ and coeff m A.",
+      "dependencies": "Mathlib supplies the formal power-series type, its constructor mk and coefficient extraction.",
+      "hypotheses": "The coefficient field is rational. Solutions are precisely the series satisfying the power-series equality in hannaA380060IsGF.",
+      "nonvacuity": "The separate existence conjunct requires a rational series satisfying the equation.",
+      "quantifiers": "The model ranges over rational formal power series with one coefficient at each natural degree.",
+      "scope_and_credit": "OEIS FORMULA supplies the generating-series notation. The rational interpretation is explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index of the bilateral expression contributes one. The positive folded terms contribute nothing to degree zero.",
+      "clause": "folded-generating-equation",
+      "conclusion": "The solution predicate is exactly the folded Formula (2), interpreted coefficientwise.",
+      "definitions": "The right side is one plus twice the sum. Each summand is the outer square-degree monomial times the powered numerator and the inverse of the whole powered denominator.",
+      "dependencies": "OEIS gives sign-reversal symmetry in the first comment and supplies the folded equation as Formula (2). Lean directly uses Formula (2).",
+      "hypotheses": "The summation index is positive. For any rational series the denominator has unit constant coefficient.",
+      "nonvacuity": "The target also requires a fixed point for this equation, so the residue assertion has a nonempty solution class.",
+      "quantifiers": "The source sum runs over positive indices. Lean computes each degree from its corresponding finite interval.",
+      "scope_and_credit": "The bilateral rewriting belongs to the OEIS source. The frozen claim uses the folded version and does not assert a separate Laurent-series identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the sum is empty, yielding a(0) equal to one. Congruence and divisibility begin at degree one.",
+      "clause": "unit-inverse-cutoff-and-constant",
+      "conclusion": "When m exceeds k, the summand begins above degree k because m squared is at least m. The finite interval retrieves the same coefficient.",
+      "definitions": "Finset.Icc gives the closed interval from one to the degree. Lean takes the inverse of the complete denominator power.",
+      "dependencies": "The support bound follows from the outer monomial in Formula (2) and the absence of negative degrees in a formal power series.",
+      "hypotheses": "For positive m, x to the m times any formal series has zero constant coefficient. The denominator power therefore has constant coefficient one.",
+      "nonvacuity": "The denominator is a unit for every allowed summation index. Each extracted coefficient is defined by a finite sum.",
+      "quantifiers": "For each degree k the sum extracts its coefficient using positive summation indices m at most k.",
+      "scope_and_credit": "The unit property and finite cutoff explain the formal reading of the OEIS equation and hold for every rational series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence concerns the whole formal series and includes the degree-zero equation.",
+      "clause": "existence",
+      "conclusion": "The manuscript demands a solution and Lean supplies an explicit existence conjunct.",
+      "definitions": "A solution is a rational power series satisfying the predicate for the folded generating equation.",
+      "dependencies": "The existence and universal conjuncts use exactly the same generating-function predicate.",
+      "hypotheses": "Existence requires satisfaction of the same equation used in the universal assertion, with no external hypothesis.",
+      "nonvacuity": "The explicit existence conjunct ensures the solution class in the residue claim is inhabited.",
+      "quantifiers": "The first conjunct existentially quantifies over a rational power series before the universal assertion.",
+      "scope_and_credit": "Existence makes the rational model explicit. The OEIS comment labels the residue pair as Hanna’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index integrality obligation excludes zero. The generating equation already sets the constant coefficient to one.",
+      "clause": "positive-index-integrality",
+      "conclusion": "Integrality is a conclusion, given by equality of the rational coefficient to the image of an integer.",
+      "definitions": "The integer z is the witness for a(n). Its rational cast equals coeff n A for the same solution.",
+      "dependencies": "The same witness z links the coefficient equality to the integer modular equivalence and divisibility assertions.",
+      "hypotheses": "The series must satisfy the generating equation and the coefficient index must be strictly positive.",
+      "nonvacuity": "The existence conjunct makes the solution class nonempty, and one belongs to the positive-index domain.",
+      "quantifiers": "All rational solutions are quantified. For each solution all positive natural indices are quantified before the integer witness.",
+      "scope_and_credit": "OEIS presents an integer sequence. The rational model makes positive-coefficient integrality an explicit obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a square and is excluded by the positive-index guard. One and two are examples of positive square and nonsquare indices.",
+      "clause": "residue-two-iff-square",
+      "conclusion": "Both implications are asserted. A square index gives residue two and residue two forces a square index.",
+      "definitions": "Integer modular equivalence modulo four means the difference from two is divisible by four. IsSquare n is natural squarehood.",
+      "dependencies": "The modular equivalence uses the same integer witness as the integrality and divisibility clauses.",
+      "hypotheses": "The series satisfies the generating equation, the index is positive, and z has rational cast equal to the coefficient.",
+      "nonvacuity": "A solution is required to exist and both square and nonsquare positive indices occur in the index domain.",
+      "quantifiers": "For every positive natural index of every solution the equivalence holds for its integer coefficient witness.",
+      "scope_and_credit": "This is the first limb of Hanna’s conjecture in the second COMMENTS paragraph of OEIS A380060.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This implication adds no obligation at square indices, and the outer positivity guard excludes index zero.",
+      "clause": "nonsquare-divisibility",
+      "conclusion": "A nonsquare index forces its coefficient to be divisible by four, with the same direction as the OEIS comment.",
+      "definitions": "The antecedent negates natural squarehood. Integer divisibility means z is an integer multiple of four.",
+      "dependencies": "The same z is used for coefficient equality, modular equivalence and integer divisibility. Excluding residue two alone would leave other residues possible.",
+      "hypotheses": "The ambient hypotheses are satisfaction of the folded equation and a positive index. This implication adds nonsquarehood as its antecedent.",
+      "nonvacuity": "The explicit existence conjunct supplies a solution and the positive natural indices include nonsquares.",
+      "quantifiers": "At each positive index of each solution the implication applies whenever the index is nonsquare.",
+      "scope_and_credit": "This is the second limb of the same OEIS conjecture. It remains a separate conjunct within the same target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cb9145de1ab45f61ddb00c2c98b5f6980f601ac8e6b3791471dfefefe7c9084",
+  "repository": "lean4human/L4H-20261210-114728-42BB-hanna-a380060-bilateral-theta-mod-four",
+  "reviewer_operation": "site-review-fHHC5b4vVIdlnEZ-28BpvufeX8sPxE8KjirTdVc08lg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean use OEIS A380060 Formula (2) and include both requirements of the second COMMENTS comment with the original positive-index restriction. The rational model requires existence and a shared integer coefficient witness. Degree zero and locally finite coefficient extraction are accounted for. The asymptotic formula and A380680 concern separate claims.",
+  "source_digest": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be",
+  "target_id": "proposition"
+}

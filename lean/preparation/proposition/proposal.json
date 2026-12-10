@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ be a formal power series.",
+      "id": "rational-series-model",
+      "lean_fragment": "def hannaA380060IsGF (A : PowerSeries ℚ) : Prop :=\n  A = mk fun m => coeff m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=1+2\\sum_{m\\ge 1}x^{m^2}\\frac{(A(x)-x^m)^m}{(1-x^m A(x))^m}.\n$$",
+      "id": "folded-generating-equation",
+      "lean_fragment": "  A = mk fun m => coeff m (1 + 2 * ∑ n ∈ Finset.Icc 1 m,\n    (X : PowerSeries ℚ) ^ (n ^ 2) * (A - X ^ n) ^ n * ((1 - X ^ n * A) ^ n)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the equation coefficientwise. For $m\\ge 1$, the denominator has degree-zero coefficient $1$ and is invertible in $\\mathbb{Q}[[x]]$. Only $1\\le m\\le k$ can contribute to the coefficient of $x^k$ in the sum, since its $m$-th term has a factor $x^{m^2}$. The equation gives $a(0)=1$. The congruence and divisibility concern positive indices.",
+      "id": "unit-inverse-cutoff-and-constant",
+      "lean_fragment": "  A = mk fun m => coeff m (1 + 2 * ∑ n ∈ Finset.Icc 1 m,\n    (X : PowerSeries ℚ) ^ (n ^ 2) * (A - X ^ n) ^ n * ((1 - X ^ n * A) ^ n)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the equation has a solution",
+      "id": "existence",
+      "lean_fragment": "(∃ A, hannaA380060IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every solution and every positive integer $n$, the coefficient $a(n)$ is an integer.",
+      "id": "positive-index-integrality",
+      "lean_fragment": "∀ A, hannaA380060IsGF A → ∀ n : ℕ, 0 < n → ∃ z : ℤ, coeff n A = (z : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv 2\\pmod{4}\\ \\Longleftrightarrow\\ n\\text{ is a perfect square},",
+      "id": "residue-two-iff-square",
+      "lean_fragment": "(z ≡ 2 [ZMOD 4] ↔ IsSquare n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4\\mid a(n)\\quad\\text{if }n\\text{ is not a perfect square}.",
+      "id": "nonsquare-divisibility",
+      "lean_fragment": "(¬ IsSquare n → (4 : ℤ) ∣ z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0ce90e6a8fa343e1fd6d97ce6d7b4bd504c68f6",
+  "reading": {
+    "en": {
+      "contribution": "Using the folded equation of Formula (2) over rational formal power series, the target asserts existence, integrality at every positive index of every solution, and both residue conditions there.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A380060, COMMENTS second comment. The entry author line is dated February 6, 2025. The pinned TrureTuring result supplies the formal proof.",
+      "motivation": "The coefficient residues of the implicitly defined sequence OEIS A380060 distinguish perfect-square indices.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ be a formal power series. Consider the generating equation for OEIS A380060 in the form of Formula (2).\n\n$$\nA(x)=1+2\\sum_{m\\ge 1}x^{m^2}\\frac{(A(x)-x^m)^m}{(1-x^m A(x))^m}.\n$$\n\nShow that the equation has a solution and that, for every solution and every positive integer $n$, the coefficient $a(n)$ is an integer. Hanna’s conjecture asserts both\n$$\na(n)\\equiv 2\\pmod{4}\\ \\Longleftrightarrow\\ n\\text{ is a perfect square},\n\\qquad\n4\\mid a(n)\\quad\\text{if }n\\text{ is not a perfect square}.\n$$",
+      "title": "Hanna’s bilateral theta congruence modulo 4 (OEIS A380060)"
+    },
+    "zh": {
+      "contribution": "按原条目公式 (2) 在有理形式幂级数环中解释方程，命题要求解存在，并要求每个解在每个正下标处的系数为整数且满足两项余数条件。",
+      "credit": "原猜想归于 Paul D. Hanna，见 OEIS A380060 的 COMMENTS 第 2 条。AUTHOR 栏给出的条目日期为 2025 年 2 月 6 日。固定版本的形式化证明归于 TrureTuring。",
+      "motivation": "OEIS A380060 由隐式生成函数方程定义，其系数模四的余数区分完全平方数下标与非平方数下标。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ 为形式幂级数。考虑 OEIS A380060 的生成函数方程，采用原条目公式 (2) 的写法。\n\n$$\nA(x)=1+2\\sum_{m\\ge 1}x^{m^2}\\frac{(A(x)-x^m)^m}{(1-x^m A(x))^m}.\n$$\n\n证明方程有解，并且对每个解及每个正整数 $n$，系数 $a(n)$ 都是整数。Hanna 猜想的两项结论为\n$$\na(n)\\equiv 2\\pmod{4}\\ \\Longleftrightarrow\\ n\\text{ 是完全平方数},\n\\qquad\nn\\text{ 不是完全平方数时，}4\\mid a(n).\n$$",
+      "title": "Hanna 的双边 Theta 模 4 同余猜想（OEIS A380060）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114728-42BB-hanna-a380060-bilateral-theta-mod-four",
+  "review_scope": {
+    "boundary_cases": "The degree-zero sum is empty and forces the coefficient one. The residue conclusions apply only at positive indices. Each denominator has constant coefficient one.",
+    "correspondence": {
+      "conclusion": "A rational formal solution exists. Each positive coefficient of each solution is integral, has residue two exactly at square indices, and is divisible by four at nonsquares.",
+      "correspondence": "The factor two, square exponent, powered quotient, positive-index guard, integer witness, biconditional and nonsquare implication all occur in the manuscript and Lean.",
+      "definitions": "The unknown belongs to rational formal power series, with one coefficient per natural index. The folded formula defines each coefficient using a finite sum.",
+      "hypotheses": "The conditional clause assumes satisfaction of the same generating equation and a strictly positive natural index. Integrality is established in the conclusion.",
+      "reviewer": "site-review-fHHC5b4vVIdlnEZ-28BpvufeX8sPxE8KjirTdVc08lg",
+      "scope": "This target covers the full residue conjecture through Formula (2). Asymptotics, the companion A380680 sequence, a separate folding theorem and uniqueness are outside its scope.",
+      "source_statement": "The second comment of OEIS A380060 states both residue requirements at every positive index. FORMULA (2) specifies the folded generating equation."
+    },
+    "dependencies": "Mathlib supplies formal power series and integer arithmetic. OEIS supplies the folded equation directly. The reference proof invokes the pinned TrureTuring theorem.",
+    "domains": "The series has type PowerSeries ℚ, the index has type ℕ and the coefficient witness belongs to ℤ. Its cast to ℚ equals the rational coefficient.",
+    "nonvacuity": "An explicit conjunct requires a solution. The universal assertion applies to every positive degree of every solution, including square and nonsquare degrees.",
+    "preparer": "site-publication-d0ce90e6a8fa343e1fd6d97ce6d7b4bd504c68f6",
+    "reviewer": "site-review-fHHC5b4vVIdlnEZ-28BpvufeX8sPxE8KjirTdVc08lg",
+    "source_sha256": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be",
+    "target_digest": "8217ba4c05d623b4cd9eb054f4c634b377ca3fc2835989ba0338740af65a088d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, second comment, beginning “Conjecture: for n > 0”. The first comment gives sign reversal, and FORMULA (1) and (2) give the bilateral equation and its folded form.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring’s pinned theorem result proves existence of a rational formal power series satisfying Formula (2) and gives integer witnesses and both residue conditions at every positive index of every solution.",
+    "revision": "d0ce90e6a8fa343e1fd6d97ce6d7b4bd504c68f6",
+    "sha256": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be"
+  },
+  "source_digest": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be",
+  "sources": {
+    "README.md": {
+      "sha256": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- OEIS A380060, Formula (2), read coefficientwise. -/\ndef hannaA380060IsGF (A : PowerSeries ℚ) : Prop :=\n  A = mk fun m => coeff m (1 + 2 * ∑ n ∈ Finset.Icc 1 m,\n    (X : PowerSeries ℚ) ^ (n ^ 2) * (A - X ^ n) ^ n * ((1 - X ^ n * A) ^ n)⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA380060IsGF A) ∧\n    ∀ A, hannaA380060IsGF A → ∀ n : ℕ, 0 < n → ∃ z : ℤ, coeff n A = (z : ℚ) ∧\n      (z ≡ 2 [ZMOD 4] ↔ IsSquare n) ∧ (¬ IsSquare n → (4 : ℤ) ∣ z)\n",
+    "state": "preparing",
+    "target_digest": "8217ba4c05d623b4cd9eb054f4c634b377ca3fc2835989ba0338740af65a088d"
+  },
+  "target_id": "proposition"
+}
