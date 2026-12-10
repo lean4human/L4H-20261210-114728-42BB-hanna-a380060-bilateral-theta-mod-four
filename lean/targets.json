@@ -24,6 +24,30 @@
           "value": "这一猜想通过隐式定义的级数的系数模 4 余数来识别平方下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero sum is empty and forces the coefficient one. The residue conclusions apply only at positive indices. Each denominator has constant coefficient one.",
+        "correspondence": {
+          "conclusion": "A rational formal solution exists. Each positive coefficient of each solution is integral, has residue two exactly at square indices, and is divisible by four at nonsquares.",
+          "correspondence": "The factor two, square exponent, powered quotient, positive-index guard, integer witness, biconditional and nonsquare implication all occur in the manuscript and Lean.",
+          "definitions": "The unknown belongs to rational formal power series, with one coefficient per natural index. The folded formula defines each coefficient using a finite sum.",
+          "hypotheses": "The conditional clause assumes satisfaction of the same generating equation and a strictly positive natural index. Integrality is established in the conclusion.",
+          "reviewer": "site-review-fHHC5b4vVIdlnEZ-28BpvufeX8sPxE8KjirTdVc08lg",
+          "scope": "This target covers the full residue conjecture through Formula (2). Asymptotics, the companion A380680 sequence, a separate folding theorem and uniqueness are outside its scope.",
+          "source_statement": "The second comment of OEIS A380060 states both residue requirements at every positive index. FORMULA (2) specifies the folded generating equation."
+        },
+        "dependencies": "Mathlib supplies formal power series and integer arithmetic. OEIS supplies the folded equation directly. The reference proof invokes the pinned TrureTuring theorem.",
+        "domains": "The series has type PowerSeries ℚ, the index has type ℕ and the coefficient witness belongs to ℤ. Its cast to ℚ equals the rational coefficient.",
+        "evidence": {
+          "audit_sha256": "045397d1bc29d216038cb8b972666834aeed4540ec120e8b1ab059c55688107f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1cb9145de1ab45f61ddb00c2c98b5f6980f601ac8e6b3791471dfefefe7c9084"
+        },
+        "nonvacuity": "An explicit conjunct requires a solution. The universal assertion applies to every positive degree of every solution, including square and nonsquare degrees.",
+        "preparer": "site-publication-d0ce90e6a8fa343e1fd6d97ce6d7b4bd504c68f6",
+        "reviewer": "site-review-fHHC5b4vVIdlnEZ-28BpvufeX8sPxE8KjirTdVc08lg",
+        "source_sha256": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be",
+        "target_digest": "8217ba4c05d623b4cd9eb054f4c634b377ca3fc2835989ba0338740af65a088d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d0ce90e6a8fa343e1fd6d97ce6d7b4bd504c68f6",
         "sha256": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8217ba4c05d623b4cd9eb054f4c634b377ca3fc2835989ba0338740af65a088d"
     }
   }
