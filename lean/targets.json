@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114728-42BB-hanna-a380060-bilateral-theta-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ be a formal power series. Consider the generating equation for OEIS A380060 in the form of Formula (2).\n\n$$\nA(x)=1+2\\sum_{m\\ge 1}x^{m^2}\\frac{(A(x)-x^m)^m}{(1-x^m A(x))^m}.\n$$\n\nShow that the equation has a solution and that, for every solution and every positive integer $n$, the coefficient $a(n)$ is an integer. Hanna’s conjecture asserts both\n$$\na(n)\\equiv 2\\pmod{4}\\ \\Longleftrightarrow\\ n\\text{ is a perfect square},\n\\qquad\n4\\mid a(n)\\quad\\text{if }n\\text{ is not a perfect square}.\n$$",
+          "title": "Hanna’s bilateral theta congruence modulo 4 (OEIS A380060)",
+          "value": "The conjecture distinguishes square indices by reducing the coefficients of an implicitly defined series modulo 4."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Q}[[x]]$ 为形式幂级数。考虑 OEIS A380060 的生成函数方程，采用原条目公式 (2) 的写法。\n\n$$\nA(x)=1+2\\sum_{m\\ge 1}x^{m^2}\\frac{(A(x)-x^m)^m}{(1-x^m A(x))^m}.\n$$\n\n证明方程有解，并且对每个解及每个正整数 $n$，系数 $a(n)$ 都是整数。Hanna 猜想的两项结论为\n$$\na(n)\\equiv 2\\pmod{4}\\ \\Longleftrightarrow\\ n\\text{ 是完全平方数},\n\\qquad\nn\\text{ 不是完全平方数时，}4\\mid a(n).\n$$",
+          "title": "Hanna 的双边 Theta 模 4 同余猜想（OEIS A380060）",
+          "value": "这一猜想通过隐式定义的级数的系数模 4 余数来识别平方下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, second comment, beginning “Conjecture: for n > 0”. The first comment gives sign reversal, and FORMULA (1) and (2) give the bilateral equation and its folded form.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring’s pinned theorem result proves existence of a rational formal power series satisfying Formula (2) and gives integer witnesses and both residue conditions at every positive index of every solution.",
+        "revision": "d0ce90e6a8fa343e1fd6d97ce6d7b4bd504c68f6",
+        "sha256": "93a1cdb796835535e0d6d1e612d69c2c0ea766540e69c7bc3ab61e4f845590be"
+      },
+      "state": "preparing",
+      "target_digest": "8217ba4c05d623b4cd9eb054f4c634b377ca3fc2835989ba0338740af65a088d"
+    }
+  }
 }
